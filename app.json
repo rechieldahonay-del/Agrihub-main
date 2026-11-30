@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/agrihub-icon.png",
-    "scheme": ["agrihubapp", "com.babyshane.agrihubapp"],
+    "scheme": [
+      "agrihubapp",
+      "com.babyshane.agrihubapp"
+    ],
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/agrihub-icon.png",
@@ -18,7 +21,10 @@
         "monochromeImage": "./assets/images/agrihub-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.babyshane.agrihubapp"
+      "package": "com.babyshane.agrihubapp",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -62,7 +68,11 @@
         "asyncRoutes": {
           "web": true
         }
+      },
+      "eas": {
+        "projectId": "53a1ae57-0e23-4607-b511-39911fe5268f"
       }
-    }
+    },
+    "owner": "rechiel"
   }
 }
