@@ -213,7 +213,6 @@ export function GoogleAuthButton({
           queryParams: {
             access_type: "offline",
             prompt: "select_account",
-            hd: "adssu.edu.ph",
           },
         },
       });

@@ -410,6 +410,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <CartProvider>
+        <View style={styles.appFrame}>
         <Stack
           screenOptions={{
             headerShown: false,
@@ -457,6 +458,7 @@ export default function RootLayout() {
             />
           </>
         ) : null}
+        </View>
       </CartProvider>
     </GestureHandlerRootView>
   );
@@ -502,7 +504,23 @@ function StartupErrorScreen({
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1 },
+  root: {
+    flex: 1,
+    ...(Platform.OS === "web" ? { backgroundColor: "#0B1F17" } : {}),
+  },
+  appFrame: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 480,
+    alignSelf: "center",
+    ...(Platform.OS === "web"
+      ? {
+          borderLeftWidth: 1,
+          borderRightWidth: 1,
+          borderColor: "rgba(255,255,255,0.08)",
+        }
+      : {}),
+  },
   copilotFab: {
     position: "absolute",
     right: 16,

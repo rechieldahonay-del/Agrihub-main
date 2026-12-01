@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import {
   Image,
   LayoutChangeEvent,
+  Platform,
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
@@ -91,7 +92,7 @@ export default function OnboardingScreen() {
   const router = useRouter();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const { width } = useWindowDimensions();
-  const isDesktop = width >= 768;
+  const isDesktop = Platform.OS !== "web" && width >= 768;
   const [harvests, setHarvests] = useState<LiveHarvest[]>([]);
   const [harvestLoading, setHarvestLoading] = useState(true);
   const [sectionOffsets, setSectionOffsets] = useState<
@@ -170,20 +171,20 @@ export default function OnboardingScreen() {
 
   return (
     <View style={styles.page}>
-      <View style={[styles.header, stickyHeaderStyle]}>
-        <View style={[styles.navContent, isDesktop && styles.navContentDesktop]}>
+      <View style={[styles.header, !isDesktop && styles.headerMobile, stickyHeaderStyle]}>
+        <View style={[styles.navContent, !isDesktop && styles.navContentMobile, isDesktop && styles.navContentDesktop]}>
           <TouchableOpacity
-            style={styles.brand}
+            style={[styles.brand, !isDesktop && styles.brandMobile]}
             onPress={() => scrollRef.current?.scrollTo({ y: 0, animated: true })}
             accessibilityRole="button"
             accessibilityLabel="AgriHub home"
           >
-            <View style={styles.logoBadge}>
-              <Sprout size={24} color="#FFF" />
+            <View style={[styles.logoBadge, !isDesktop && styles.logoBadgeMobile]}>
+              <Sprout size={!isDesktop ? 18 : 24} color="#FFF" />
             </View>
             <View>
-              <Text style={styles.brandName}>AgriHub</Text>
-              <Text style={styles.brandSubtitle}>ADSSU Farm-to-Campus</Text>
+              <Text style={[styles.brandName, !isDesktop && styles.brandNameMobile]}>AgriHub</Text>
+              <Text style={[styles.brandSubtitle, !isDesktop && styles.brandSubtitleMobile]}>ADSSU Farm-to-Campus</Text>
             </View>
           </TouchableOpacity>
 
@@ -588,6 +589,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     zIndex: 50,
   },
+  headerMobile: { paddingTop: 6 },
   navContent: {
     width: "100%",
     maxWidth: 1180,
@@ -598,8 +600,10 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 16,
   },
+  navContentMobile: { minHeight: 54, paddingHorizontal: 12 },
   navContentDesktop: { paddingHorizontal: 24 },
   brand: { flexDirection: "row", alignItems: "center", gap: 9, flexShrink: 1, maxWidth: "58%" },
+  brandMobile: { gap: 5 },
   logoBadge: {
     width: 42,
     height: 42,
@@ -608,14 +612,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  logoBadgeMobile: { width: 34, height: 34 },
   brandName: { color: Colors.text, fontSize: 18, fontWeight: "900" },
+  brandNameMobile: { fontSize: 15 },
   brandSubtitle: { color: Colors.textMuted, fontSize: 9, fontWeight: "700", marginTop: 1 },
+  brandSubtitleMobile: { fontSize: 7.5 },
   navLinks: { flexDirection: "row", alignItems: "center", gap: 22 },
   navLinkText: { color: Colors.text, fontSize: 13, fontWeight: "700" },
   navActions: { flexDirection: "row", alignItems: "center", gap: 8 },
-  navActionsMobile: { marginLeft: "auto" },
-  loginButtonMobile: { minHeight: 38, paddingHorizontal: 8 },
-  startButtonMobile: { minHeight: 38, paddingHorizontal: 8 },
+  navActionsMobile: { marginLeft: "auto", gap: 6 },
+  loginButtonMobile: { minHeight: 36, paddingHorizontal: 7 },
+  startButtonMobile: { minHeight: 36, paddingHorizontal: 7 },
   navButtonTextMobile: { fontSize: 10 },
   loginButton: {
     minHeight: 42,
@@ -648,7 +655,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 54,
   },
-  heroMobile: { paddingHorizontal: 16, paddingTop: 38, paddingBottom: 44 },
+  heroMobile: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 20 },
   heroCopy: { width: "100%" },
   heroCopyDesktop: { flex: 1.08 },
   eyebrow: {
@@ -661,20 +668,20 @@ const styles = StyleSheet.create({
   eyebrowText: { color: Colors.primary, fontSize: 11, fontWeight: "900" },
   heroTitle: {
     color: Colors.text,
-    fontSize: 38,
-    lineHeight: 46,
+    fontSize: 32,
+    lineHeight: 40,
     fontWeight: "900",
-    marginTop: 18,
+    marginTop: 14,
   },
   heroTitleDesktop: { fontSize: 52, lineHeight: 60 },
   heroSubtitle: {
     color: Colors.textMuted,
-    fontSize: 16,
-    lineHeight: 24,
-    marginTop: 16,
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 12,
   },
   heroSubtitleDesktop: { fontSize: 18, lineHeight: 28, maxWidth: 620 },
-  heroActions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 24 },
+  heroActions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 18 },
   heroActionsDesktop: { flexWrap: "nowrap" },
   primaryButton: {
     minHeight: 48,

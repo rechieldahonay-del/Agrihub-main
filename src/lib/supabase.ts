@@ -5,12 +5,14 @@ import { createClient } from "@supabase/supabase-js";
 import { Platform } from "react-native";
 
 const FALLBACK_SUPABASE_URL =
-  "https://mgtoqydkclnidurwtwtt.supabase.co/rest/v1/";
+  "https://cuhgdsyiswvvszuadexu.supabase.co";
 const FALLBACK_SUPABASE_ANON_KEY =
-  "sb_publishable_VBy4losU3MUPwELH7zhBRg_3jK6yhFb";
+  "sb_publishable_ISp_VwEUbmtrSekwe19zEg_w9g7NuyU";
 
 function resolveSupabaseConfig() {
-  const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim()
+    .replace(/\/rest\/v1\/?$/, "")
+    .replace(/\/$/, "");
   const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim();
   const errors: string[] = [];
 
