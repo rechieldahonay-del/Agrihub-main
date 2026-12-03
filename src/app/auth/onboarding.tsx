@@ -180,7 +180,11 @@ export default function OnboardingScreen() {
             accessibilityLabel="AgriHub home"
           >
             <View style={[styles.logoBadge, !isDesktop && styles.logoBadgeMobile]}>
-              <Sprout size={!isDesktop ? 18 : 24} color="#FFF" />
+              <Image
+                source={require("../../../assets/images/agrihub-logo-circle.png")}
+                style={styles.logoImage}
+                resizeMode="cover"
+              />
             </View>
             <View>
               <Text style={[styles.brandName, !isDesktop && styles.brandNameMobile]}>AgriHub</Text>
@@ -463,7 +467,11 @@ export default function OnboardingScreen() {
         >
           <View style={[styles.container, styles.communityContent]}>
             <View style={styles.communityIcon}>
-              <Sprout size={26} color="#FFF" />
+              <Image
+                source={require("../../../assets/images/agrihub-logo-circle.png")}
+                style={styles.communityLogoImage}
+                resizeMode="cover"
+              />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.ctaTitle}>Ready to support ADSSU student-farmers?</Text>
@@ -589,7 +597,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
     zIndex: 50,
   },
-  headerMobile: { paddingTop: 6 },
+  headerMobile: { paddingTop: 4 },
   navContent: {
     width: "100%",
     maxWidth: 1180,
@@ -600,30 +608,32 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 16,
   },
-  navContentMobile: { minHeight: 54, paddingHorizontal: 12 },
+  navContentMobile: { minHeight: 50, paddingHorizontal: 10 },
   navContentDesktop: { paddingHorizontal: 24 },
   brand: { flexDirection: "row", alignItems: "center", gap: 9, flexShrink: 1, maxWidth: "58%" },
-  brandMobile: { gap: 5 },
+  brandMobile: { gap: 4 },
   logoBadge: {
     width: 42,
     height: 42,
-    borderRadius: 13,
-    backgroundColor: Colors.primary,
+    borderRadius: 21,
+    backgroundColor: "#FFF",
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
-  logoBadgeMobile: { width: 34, height: 34 },
+  logoBadgeMobile: { width: 30, height: 30, borderRadius: 15 },
+  logoImage: { width: "100%", height: "100%" },
   brandName: { color: Colors.text, fontSize: 18, fontWeight: "900" },
-  brandNameMobile: { fontSize: 15 },
+  brandNameMobile: { fontSize: 14 },
   brandSubtitle: { color: Colors.textMuted, fontSize: 9, fontWeight: "700", marginTop: 1 },
-  brandSubtitleMobile: { fontSize: 7.5 },
+  brandSubtitleMobile: { fontSize: 7 },
   navLinks: { flexDirection: "row", alignItems: "center", gap: 22 },
   navLinkText: { color: Colors.text, fontSize: 13, fontWeight: "700" },
   navActions: { flexDirection: "row", alignItems: "center", gap: 8 },
   navActionsMobile: { marginLeft: "auto", gap: 6 },
-  loginButtonMobile: { minHeight: 36, paddingHorizontal: 7 },
-  startButtonMobile: { minHeight: 36, paddingHorizontal: 7 },
-  navButtonTextMobile: { fontSize: 10 },
+  loginButtonMobile: { minHeight: 36, paddingHorizontal: 10 },
+  startButtonMobile: { minHeight: 36, paddingHorizontal: 10 },
+  navButtonTextMobile: { fontSize: 11 },
   loginButton: {
     minHeight: 42,
     paddingHorizontal: 16,
@@ -655,7 +665,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 54,
   },
-  heroMobile: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 20 },
+  heroMobile: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 16 },
   heroCopy: { width: "100%" },
   heroCopyDesktop: { flex: 1.08 },
   eyebrow: {
@@ -684,27 +694,27 @@ const styles = StyleSheet.create({
   heroActions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 18 },
   heroActionsDesktop: { flexWrap: "nowrap" },
   primaryButton: {
-    minHeight: 48,
+    minHeight: 52,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     borderRadius: 12,
     backgroundColor: Colors.primary,
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
   },
-  primaryButtonText: { color: "#FFF", fontSize: 13, fontWeight: "900" },
+  primaryButtonText: { color: "#FFF", fontSize: 15, fontWeight: "900" },
   secondaryButton: {
-    minHeight: 48,
+    minHeight: 52,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 12,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: "#FFF",
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
   },
-  secondaryButtonText: { color: Colors.text, fontSize: 13, fontWeight: "800" },
+  secondaryButtonText: { color: Colors.text, fontSize: 15, fontWeight: "800" },
   heroVisual: {
     width: "100%",
     height: 300,
@@ -866,11 +876,13 @@ const styles = StyleSheet.create({
   communityIcon: {
     width: 52,
     height: 52,
-    borderRadius: 16,
-    backgroundColor: "rgba(255,255,255,0.15)",
+    borderRadius: 26,
+    backgroundColor: "#FFF",
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
   },
+  communityLogoImage: { width: "100%", height: "100%" },
   ctaTitle: { color: "#FFF", fontSize: 24, lineHeight: 30, fontWeight: "900" },
   ctaSubtitle: { color: "#DCFCE7", fontSize: 13, marginTop: 5 },
   ctaActions: { flexDirection: "row", gap: 9 },

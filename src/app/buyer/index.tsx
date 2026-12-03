@@ -21,6 +21,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { Colors } from "../../constants/theme";
@@ -33,6 +34,8 @@ import { getProductImageUrls, isProductFeatured } from "../../lib/productImages"
 import { supabase } from "../../lib/supabase";
 
 export default function BuyerHomeScreen() {
+  const { width } = useWindowDimensions();
+  const isDesktop = Platform.OS !== "web" && width >= 768;
   const [userName, setUserName] = useState("Buyer");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [campusSpot, setCampusSpot] = useState<CampusPickupSpot>(
@@ -216,9 +219,9 @@ export default function BuyerHomeScreen() {
         </Text>
       ) : null}
       {/* Green Greeting Header */}
-      <View style={styles.header}>
-        <View style={styles.headerTop}>
-          <View style={styles.avatarCircle}>
+      <View style={[styles.header, !isDesktop && styles.headerMobile]}>
+        <View style={[styles.headerTop, !isDesktop && styles.headerTopMobile]}>
+          <View style={[styles.avatarCircle, !isDesktop && styles.avatarCircleMobile]}>
             {avatarUrl ? (
               <Image
                 source={{ uri: avatarUrl }}
@@ -226,13 +229,13 @@ export default function BuyerHomeScreen() {
                 accessibilityLabel={`${userName} profile photo`}
               />
             ) : (
-              <Text style={styles.avatarLetter}>
+              <Text style={[styles.avatarLetter, !isDesktop && styles.avatarLetterMobile]}>
                 {userName[0]?.toUpperCase() || "B"}
               </Text>
             )}
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.greeting}>Hello, {userName}!</Text>
+            <Text style={[styles.greeting, !isDesktop && styles.greetingMobile]}>Hello, {userName}!</Text>
             <TouchableOpacity
               style={styles.campusRow}
               onPress={() => void cyclePickupSpot()}
@@ -246,7 +249,7 @@ export default function BuyerHomeScreen() {
           </View>
           <View style={styles.headerActions}>
             <TouchableOpacity
-              style={styles.bellBtn}
+              style={[styles.bellBtn, !isDesktop && styles.bellBtnMobile]}
               accessibilityRole="button"
               accessibilityLabel="My Favorites"
               onPress={() => router.push("/buyer-screens/favorites")}
@@ -254,7 +257,7 @@ export default function BuyerHomeScreen() {
               <Heart size={19} color="#FFF" />
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.bellBtn}
+              style={[styles.bellBtn, !isDesktop && styles.bellBtnMobile]}
               accessibilityRole="button"
               accessibilityLabel="Open chats"
               accessibilityHint="View conversations for your orders"
@@ -279,18 +282,18 @@ export default function BuyerHomeScreen() {
         </View>
 
         {/* Search Bar + Filter Button */}
-        <View style={styles.searchRow}>
+        <View style={[styles.searchRow, !isDesktop && styles.searchRowMobile]}>
           <TouchableOpacity
-            style={styles.searchBar}
+            style={[styles.searchBar, !isDesktop && styles.searchBarMobile]}
             onPress={() => router.push("/buyer/search")}
           >
             <Search size={16} color={Colors.textMuted} />
-            <Text style={styles.searchPlaceholder}>
+            <Text style={[styles.searchPlaceholder, !isDesktop && styles.searchPlaceholderMobile]}>
               Search fresh tilapia, tomatoes, cassava...
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            style={styles.filterIconBtn}
+            style={[styles.filterIconBtn, !isDesktop && styles.filterIconBtnMobile]}
             onPress={() => router.push("/buyer/search")}
           >
             <SlidersHorizontal size={17} color="#FFF" />
@@ -302,7 +305,7 @@ export default function BuyerHomeScreen() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.chipRow}
+        contentContainerStyle={[styles.chipRow, !isDesktop && styles.chipRowMobile]}
       >
         {[
           "All",
@@ -313,11 +316,19 @@ export default function BuyerHomeScreen() {
         ].map((cat) => (
           <TouchableOpacity
             key={cat}
-            style={[styles.chip, category === cat && styles.chipActive]}
+            style={[
+              styles.chip,
+              !isDesktop && styles.chipMobile,
+              category === cat && styles.chipActive,
+            ]}
             onPress={() => setCategory(cat)}
           >
             <Text
-              style={[styles.chipText, category === cat && { color: "#FFF" }]}
+              style={[
+                styles.chipText,
+                !isDesktop && styles.chipTextMobile,
+                category === cat && { color: "#FFF" },
+              ]}
             >
               {cat}
             </Text>
@@ -585,12 +596,20 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 24,
     borderBottomRightRadius: 24,
   },
+  headerMobile: {
+    paddingTop: 40,
+    paddingBottom: 14,
+    paddingHorizontal: 14,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+  },
   headerTop: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
     marginBottom: 14,
   },
+  headerTopMobile: { gap: 8, marginBottom: 10 },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 8 },
   avatarCircle: {
     width: 40,
@@ -601,8 +620,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     overflow: "hidden",
   },
+  avatarCircleMobile: { width: 36, height: 36, borderRadius: 18 },
   avatarImage: { width: "100%", height: "100%" },
   avatarLetter: { fontSize: 17, fontWeight: "800", color: "#111827" },
+  avatarLetterMobile: { fontSize: 15 },
   actionError: {
     color: Colors.danger,
     backgroundColor: "#FEE2E2",
@@ -612,6 +633,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   greeting: { fontSize: 18, fontWeight: "800", color: "#FFF" },
+  greetingMobile: { fontSize: 16 },
   campusRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -627,6 +649,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  bellBtnMobile: { width: 34, height: 34, borderRadius: 17 },
   notifBadge: {
     position: "absolute",
     top: 4,
@@ -640,6 +663,7 @@ const styles = StyleSheet.create({
   },
   notifText: { color: "#FFF", fontSize: 9, fontWeight: "800" },
   searchRow: { flexDirection: "row", gap: 8 },
+  searchRowMobile: { gap: 6 },
   searchBar: {
     flex: 1,
     flexDirection: "row",
@@ -650,7 +674,14 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     gap: 8,
   },
+  searchBarMobile: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    borderRadius: 10,
+    gap: 6,
+  },
   searchPlaceholder: { color: Colors.textMuted, fontSize: 12 },
+  searchPlaceholderMobile: { fontSize: 11 },
   filterIconBtn: {
     backgroundColor: "#2D6A4F",
     width: 42,
@@ -658,7 +689,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  filterIconBtnMobile: { width: 38, borderRadius: 10 },
   chipRow: { paddingHorizontal: 16, paddingTop: 14, gap: 8 },
+  chipRowMobile: { paddingHorizontal: 14, paddingTop: 10, gap: 6 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 7,
@@ -667,8 +700,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
   },
+  chipMobile: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 18 },
   chipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
   chipText: { fontSize: 12, fontWeight: "700", color: Colors.text },
+  chipTextMobile: { fontSize: 11 },
 
   sponsorBanner: {
     flexDirection: "row",
