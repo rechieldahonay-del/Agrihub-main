@@ -2848,6 +2848,23 @@ create policy "profiles_select_public_verified_sellers"
 drop policy if exists "products_select_published_or_owner"
   on public.products;
 
+create policy "products_select_published_or_owner"
+  on public.products
+  for select
+  to anon, authenticated
+  using (
+    (status = 'published' and available_stock > 0)
+    or (status = 'published' and available_stock = 0)
+    or seller_id = (select auth.uid())
+    or public.is_admin()
+    or exists (
+      select 1
+      from public.buyer_favorites favorite
+      where favorite.product_id = products.id
+        and favorite.buyer_id = (select auth.uid())
+    )
+  );
+
 -- A sponsor banner remains public only while its approval is active and its
 -- duration has not elapsed since its most recent update/approval.
 drop policy if exists "sponsors_select_approved_or_admin"
