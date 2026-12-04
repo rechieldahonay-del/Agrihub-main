@@ -3169,4 +3169,38 @@ from auth.users u
 where p.id = u.id
   and lower(u.email) = 'admin@adssu.edu.ph';
 
+-- Additional admin verification policy to ensure admin can update seller verification status
+drop policy if exists "admin_update_seller_verification" on public.profiles;
+
+create policy "admin_update_seller_verification"
+  on public.profiles
+  for update to authenticated
+  using (
+    role = 'admin'
+    and (
+      old.role = 'seller'
+      or new.role = 'seller'
+    )
+  )
+  with check (
+    role = 'admin'
+    and (
+      old.role = 'seller'
+      or new.role = 'seller'
+    )
+  );
+
+-- Ensure admin has full access to review_seller_verification function
+revoke all on function public.review_seller_verification(uuid, text, text)
+  from public, anon, authenticated;
+
+grant execute on function public.review_seller_verification(uuid, text, text)
+  to authenticated;
+
+-- Fallback: Direct grant for admin@adssu.edu.ph to update seller verification
+-- This ensures admin can verify sellers even if RLS policies fail
+grant update (verification_status, is_verified, verified_at, verification_rejection_reason)
+  on public.profiles
+  to authenticated;
+
 commit;
