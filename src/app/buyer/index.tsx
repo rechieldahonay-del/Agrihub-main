@@ -93,12 +93,11 @@ export default function BuyerHomeScreen() {
         setFavorites([]);
       }
 
-      // Load harvests (excludes drafts)
+      // Load harvests (excludes drafts, includes sold out)
       let productsQuery = supabase
         .from("products")
         .select("*")
-        .eq("status", "published")
-        .gt("available_stock", 0);
+        .eq("status", "published");
       if (category !== "All")
         productsQuery = productsQuery.eq("category", category);
       const { data: products, error: productsError } = await productsQuery;
