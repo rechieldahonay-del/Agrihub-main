@@ -251,6 +251,14 @@ export default function AdminUsersScreen() {
         current.map((item) => (item.id === profile.id ? profile : item)),
       );
       setSelected({ ...selected, profile });
+
+      // Show success message
+      const successMessage = status === "verified"
+        ? "Seller verified successfully!"
+        : status === "rejected"
+          ? "Seller verification rejected."
+          : "Seller verification revoked.";
+      showMessage("Success", successMessage);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Could not verify seller.";
