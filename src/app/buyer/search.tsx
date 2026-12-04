@@ -81,8 +81,7 @@ export default function SearchFilterScreen() {
       let productsQuery = supabase
         .from("products")
         .select("*")
-        .eq("status", "published")
-        .gt("available_stock", 0);
+        .eq("status", "published");
       if (sellerId) productsQuery = productsQuery.eq("seller_id", sellerId);
       const { data, error } = await productsQuery;
       if (error) throw error;
