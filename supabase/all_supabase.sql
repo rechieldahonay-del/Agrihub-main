@@ -1400,6 +1400,7 @@ create policy "products_select_published_or_owner"
   to anon, authenticated
   using (
     (status = 'published' and available_stock > 0)
+    or (status = 'published' and available_stock = 0) -- Show sold out products too
     or seller_id = (select auth.uid())
     or public.is_admin()
     or exists (
