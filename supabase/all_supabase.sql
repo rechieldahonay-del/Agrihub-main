@@ -3159,4 +3159,14 @@ revoke all on function public.auto_approve_semester_payment(numeric, text, text,
 grant execute on function public.auto_approve_semester_payment(numeric, text, text, text)
   to authenticated;
 
+-- Ensure admin@adssu.edu.ph has admin role and verified status
+-- This allows the admin to verify sellers through the app
+update public.profiles p
+set role = 'admin',
+    is_verified = true,
+    verification_status = 'verified'
+from auth.users u
+where p.id = u.id
+  and lower(u.email) = 'admin@adssu.edu.ph';
+
 commit;
