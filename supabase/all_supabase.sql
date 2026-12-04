@@ -3175,20 +3175,8 @@ drop policy if exists "admin_update_seller_verification" on public.profiles;
 create policy "admin_update_seller_verification"
   on public.profiles
   for update to authenticated
-  using (
-    role = 'admin'
-    and (
-      old.role = 'seller'
-      or new.role = 'seller'
-    )
-  )
-  with check (
-    role = 'admin'
-    and (
-      old.role = 'seller'
-      or new.role = 'seller'
-    )
-  );
+  using (public.is_admin())
+  with check (public.is_admin());
 
 -- Ensure admin has full access to review_seller_verification function
 revoke all on function public.review_seller_verification(uuid, text, text)
