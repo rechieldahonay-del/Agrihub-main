@@ -3191,4 +3191,84 @@ grant update (verification_status, is_verified, verified_at, verification_reject
   on public.profiles
   to authenticated;
 
+-- Buyer profile access improvements
+-- Ensure buyers can see their own profile and update basic info
+drop policy if exists "buyer_select_own_profile" on public.profiles;
+
+create policy "buyer_select_own_profile"
+  on public.profiles
+  for select to authenticated
+  using (id = (select auth.uid()) and role = 'buyer');
+
+drop policy if exists "buyer_update_own_profile" on public.profiles;
+
+create policy "buyer_update_own_profile"
+  on public.profiles
+  for update to authenticated
+  using (id = (select auth.uid()) and role = 'buyer')
+  with check (id = (select auth.uid()) and role = 'buyer');
+
+-- Seller profile access improvements
+-- Ensure sellers can see their own profile and update basic info
+drop policy if exists "seller_select_own_profile" on public.profiles;
+
+create policy "seller_select_own_profile"
+  on public.profiles
+  for select to authenticated
+  using (id = (select auth.uid()) and role = 'seller');
+
+drop policy if exists "seller_update_own_profile" on public.profiles;
+
+create policy "seller_update_own_profile"
+  on public.profiles
+  for update to authenticated
+  using (id = (select auth.uid()) and role = 'seller')
+  with check (id = (select auth.uid()) and role = 'seller');
+
+-- Admin profile access improvements
+-- Ensure admin can see and manage all profiles
+drop policy if exists "admin_select_all_profiles" on public.profiles;
+
+create policy "admin_select_all_profiles"
+  on public.profiles
+  for select to authenticated
+  using (public.is_admin());
+
+drop policy if exists "admin_update_all_profiles" on public.profiles;
+
+create policy "admin_update_all_profiles"
+  on public.profiles
+  for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- Ensure buyer favorites work properly
+drop policy if exists "buyer_favorites_select_own" on public.buyer_favorites;
+
+create policy "buyer_favorites_select_own"
+  on public.buyer_favorites
+  for select to authenticated
+  using (buyer_id = (select auth.uid()));
+
+-- Ensure buyer can view products and place orders
+grant select on public.products to authenticated;
+grant select on public.orders to authenticated;
+grant select on public.order_items to authenticated;
+grant insert on public.orders to authenticated;
+grant insert on public.order_items to authenticated;
+
+-- Ensure seller can view and manage their products
+grant select on public.products to authenticated;
+grant insert on public.products to authenticated;
+grant update on public.products to authenticated;
+grant delete on public.products to authenticated;
+
+-- Ensure admin can view and manage all data
+grant select on public.products to authenticated;
+grant select on public.orders to authenticated;
+grant select on public.order_items to authenticated;
+grant select on public.seller_semester_payments to authenticated;
+grant select on public.sponsors to authenticated;
+grant select on public.reviews to authenticated;
+
 commit;
