@@ -224,6 +224,43 @@ export default function AdminUsersScreen() {
     }
   }
 
+  async function verifySeller(status: "verified" | "rejected" | "pending", rejectionReason?: string) {
+    if (!selected) return;
+    setBusy(true);
+    setErrorMessage("");
+    try {
+      const { error } = await supabase.rpc("review_seller_verification", {
+        p_seller_id: selected.profile.id,
+        p_status: status,
+        p_rejection_reason: rejectionReason || null,
+      });
+      if (error) throw error;
+
+      // Reload the profile to get updated status
+      const { data: profileData, error: profileError } = await supabase
+        .from("profiles")
+        .select(
+          "id, full_name, email, institutional_email, role, department, store_name, verification_status, is_suspended, id_document_url, valid_id_url, course_year, id_number, phone_number, preferred_pickup_spot, avatar_url, created_at",
+        )
+        .eq("id", selected.profile.id)
+        .single();
+      if (profileError) throw profileError;
+
+      const profile = profileData as UserProfile;
+      setProfiles((current) =>
+        current.map((item) => (item.id === profile.id ? profile : item)),
+      );
+      setSelected({ ...selected, profile });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Could not verify seller.";
+      setErrorMessage(message);
+      showMessage("Seller Verification Failed", message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function confirmAction(title: string, message: string, action: () => void) {
     if (Platform.OS === "web") {
       if (window.confirm(message)) action();
@@ -449,14 +486,7 @@ export default function AdminUsersScreen() {
                                   : "Reject"
                             }
                             onPress={() =>
-                              void updateProfile({
-                                verification_status: status,
-                                is_verified: status === "verified",
-                                verified_at:
-                                  status === "verified"
-                                    ? new Date().toISOString()
-                                    : null,
-                              })
+                              void verifySeller(status)
                             }
                             disabled={busy}
                             primary={status === "verified"}
